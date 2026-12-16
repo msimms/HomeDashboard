@@ -32,6 +32,14 @@
             <canvas id="indoor-temp-gauge"></canvas>
         </div>
         <div>
+            <h3>Outdoor Temperature (&deg;C)</h3>
+            <canvas id="outdoor-temp-gauge"></canvas>
+        </div>
+        <div>
+            <h3>Outdoor Humidity (%)</h3>
+            <canvas id="outdoor-humidity-gauge"></canvas>
+        </div>
+        <div>
             <h3>Keg Level</h3>
             <div id="keg-level"></div>
         </div>
@@ -131,7 +139,7 @@
     }
 
     /// @function draw_temperature_gauge
-    /// Creates a draw_temperature_gauge gauge.
+    /// Creates a temperature gauge.
     function draw_temperature_gauge(element_id) {
         // Gauge options
         var opts = {
@@ -179,6 +187,54 @@
         return gauge;
     }
 
+    /// @function draw_humidity_gauge
+    /// Creates a humidity gauge.
+    function draw_humidity_gauge(element_id) {
+        // Gauge options
+        var opts = {
+            angle: 0.15, // Span of the gauge arc (0 = full circle, 0.15 ~ half circle)
+            lineWidth: 0.25, // Relative thickness
+            radiusScale: 1.0,
+
+            pointer: {
+                length: 0.7, // Relative to gauge radius
+                strokeWidth: 0.04,
+                color: "#aaaaaa"
+            },
+
+            // Background zones for the arc
+            staticZones: [
+                { strokeStyle: "#2b2dfb", min: 0, max: 50 }, // Blue
+                { strokeStyle: "#FFDD00", min: 51,  max: 75 }, // Yellow
+                { strokeStyle: "#F03E3E", min: 76,  max: 100 }  // Red
+            ],
+
+            // Value labels around the arc
+            staticLabels: {
+                font: "12px sans-serif",
+                labels: [0, 25, 59, 75, 100],
+                color: "#aaaaaa",
+                fractionDigits: 0
+            },
+
+            // Style of the remaining (unused) arc
+            strokeColor: "#E0E0E0",
+            limitMax: true,
+            limitMin: true,
+            highDpiSupport: true
+        };
+
+        var target = document.getElementById(element_id);
+        var gauge = new Gauge(target).setOptions(opts);
+
+        // Configure the range.
+        gauge.maxValue = 100;
+        gauge.setMinValue(0);
+        gauge.animationSpeed = 32;
+
+        return gauge;
+    }
+    
     /// @function draw_fluid_graph
     function draw_fluid_graph(element_id) {
         var meter = new FluidMeter();
@@ -407,6 +463,7 @@
                     else {
                         g_patio_temp_graph.update_func(temp_readings);
                     }
+                    g_outdoor_temp_gauge.set(temp_readings.at(-1).y);
                 }
                 if (humidity_readings.length > 0) {
                     if (g_patio_humidity_graph == null) {
@@ -416,6 +473,7 @@
                     else {
                         g_patio_humidity_graph.update_func(humidity_readings);
                     }
+                    g_outdoor_humidity_gauge.set(humidity_readings.at(-1).y);
                 }
                 if (wind_speed.length > 0) {
                     if (g_patio_wind_speed_graph == null) {
@@ -582,6 +640,10 @@
         g_co2_gauge.set(0);
         g_indoor_temp_gauge = draw_temperature_gauge("indoor-temp-gauge");
         g_indoor_temp_gauge.set(0);
+        g_outdoor_temp_gauge = draw_temperature_gauge("outdoor-temp-gauge");
+        g_outdoor_temp_gauge.set(0);
+        g_outdoor_humidity_gauge = draw_humidity_gauge("outdoor-humidity-gauge");
+        g_outdoor_humidity_gauge.set(0);
         g_keg_level = draw_fluid_graph("keg-level");
         g_keg_level.setPercentage(50);
     }
