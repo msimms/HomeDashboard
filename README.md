@@ -15,7 +15,7 @@ This measures CO<sup>2</sup>, temperature, humidity, VOC, and VOC index and logs
 
 ### Wiring
 
-Pin  |
+Pin  | Sensor
 ---- | ----
 GND  | Sensor 1 GND -> Sensor 2 GND -> Screen GND
 5VDC | Sensor 1 Power -> Sensor 2 Power -> Screen Power
@@ -42,7 +42,7 @@ This measures wind speed, temperature, humidity, and soil moisture. Measurements
 
 ### Wiring
 
-Pin  |
+Pin  | Sensor
 ---- | ----
 A0   | Anemometer voltage
 A1   | Soil sensor 1 voltage
@@ -75,7 +75,7 @@ This measures wind speed, temperature, humidity, and soil moisture. Measurements
 
 ### Wiring
 
-Pin  |
+Pin  | Sensor
 ---- | ----
 A0   | Anemometer voltage
 A1   | Soil sensor 1 voltage
@@ -104,7 +104,7 @@ Install the required libraries from within the Arduino IDE by going to Sketch > 
 
 ### Wiring
 
-Pin    |
+Pin    | Sensor
 ------ | ------
 GND    | Sensor GND
 D4     | DT1
@@ -162,6 +162,20 @@ GND         | GND
 D6          | 12
 D1          | 4
 D5          | 14
+
+## Rain Sensor
+
+### Hardware
+
+* ESP8266 ESP-12 ESP-12F
+* Reed sensors
+
+ESP8266 Pin | MAX6675 Pin
+----------- | -----------
+3.3VDC      | Reed Sensors
+GND         | GND
+D0          | Reed Sensor 1 Read
+D6          | Reed Sensor 2 Read
 
 ### Software
 
