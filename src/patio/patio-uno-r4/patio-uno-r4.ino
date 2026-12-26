@@ -18,7 +18,9 @@
 #define MAX_ANEMOMETER_VOLTAGE 2.0
 #define MIN_WIND_SPEED 0.2   // meters per sec
 #define MAX_WIND_SPEED 32.4  // meters per sec
+#define ANEMOMETER_PIN A0
 
+// Moisture sensors
 #define MOISTURE_SENSOR_1 A1
 #define MOISTURE_SENSOR_2 A2
 
@@ -64,7 +66,7 @@ float avg_buffer(float* buf, size_t len) {
 
 /// @function read_anemometer
 float read_anemometer() {
-  float sensor_value = analogRead(A0);
+  float sensor_value = analogRead(ANEMOMETER_PIN);
   float voltage = (sensor_value * REF_VOLTAGE) / ADC_RESOLUTION;
   float wind_speed_ms = 0.0;
 
@@ -214,7 +216,7 @@ void post_status(String body) {
 /// @function setup_anemometer
 void setup_anemometer() {
   Serial.println("[INFO] Setting up the anemometer...");
-  pinMode(A0, INPUT_PULLDOWN);  // Enable internal pull-down resistor on pin A0
+  pinMode(ANEMOMETER_PIN, INPUT_PULLDOWN);  // Enable internal pull-down resistor on pin A0
   Serial.println("[INFO] Done setting up the anemometer...");
 }
 

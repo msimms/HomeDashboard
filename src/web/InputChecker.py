@@ -1,7 +1,3 @@
-# -*- coding: utf-8 -*-
-# 
-# # MIT License
-# 
 # Copyright (c) 2018 Mike Simms
 # 
 # Permission is hereby granted, free of charge, to any person obtaining a copy

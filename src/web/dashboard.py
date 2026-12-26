@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-# 
 # # MIT License
 # 
 # Copyright (c) 2025 Mike Simms
